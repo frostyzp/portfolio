@@ -141,7 +141,7 @@ function ResponsiveCaseStudyRow({ to, title, description, media, year, actionTex
           {item.type === 'video' ? (
             <video src={item.src} autoPlay loop muted playsInline preload="none" />
           ) : (
-            <img src={item.src} alt={`${title} media ${index + 1}`} loading="lazy" />
+            <img src={item.src} alt={item.alt || `${title} media ${index + 1}`} loading="lazy" />
           )}
         </MediaCard>
       ))}

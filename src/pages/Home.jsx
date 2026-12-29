@@ -654,8 +654,8 @@ const Home = () => {
               media: [
                 { type: "video", src: "/assets/case-studies/ocsn.mp4" },
                 { type: "img", src: "/assets/ocsn/ocsn_product.gif" },
-                { type: "img", src: "/assets/ocsn/ocsn_product_02.png" },
-                { type: "img", src: "/assets/ocsn/ocsn_product_03.png" },
+                { type: "img", src: "/assets/ocsn/ocsn_product_02.gif", alt: "Animated OC Social Network member ID cards cycling through peanut, Spyro, Creed, and Akina" },
+                { type: "img", src: "/assets/ocsn/ocsn_product_03.png", alt: "OC Social Network Daily wrapped phone mockup for Peanut" },
               ],
             },
           {
