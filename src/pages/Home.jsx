@@ -474,7 +474,7 @@ const EtcLink = styled.a`
 function MobileEtcLinks() {
   return (
     <EtcLinksContainer>
-      <EtcLink href="mailto:your@email.com">
+      <EtcLink href="mailto:arinpantja@gmail.com">
         <img src="/assets/doodles/emailA.gif" alt="Email" style={{ width: 28, height: 28, marginBottom: 4 }} loading="lazy" />
         <span className="link-text">Email</span>
       </EtcLink>
