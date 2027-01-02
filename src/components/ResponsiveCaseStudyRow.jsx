@@ -17,7 +17,7 @@ const MediaScroller = styled.div`
   scroll-padding-right: clamp(1.5rem, 14vw, 14rem);
 
   padding-bottom: 1rem; // for scrollbar
-  align-items: center;
+  align-items: stretch;
   -ms-overflow-style: none; // IE and Edge
   scrollbar-width: none; // Firefox
   &::-webkit-scrollbar {
@@ -132,30 +132,33 @@ const MediaCard = styled.div`
 `;
 
 const StackCard = styled(MediaCard)`
-  height: auto;
+  flex: 0 0 auto;
+  width: auto;
   background: transparent;
   border: none;
   overflow: visible;
   display: flex;
 
   @media (max-width: 900px) {
-    height: auto !important;
+    flex: 0 0 auto !important;
+    width: auto !important;
   }
 `;
 
 const MediaStack = styled.div`
   display: flex;
   flex-direction: column;
-  gap: 4px;
-  width: 100%;
+  gap: 0.8rem;
+  height: 100%;
+  width: max-content;
 
   && img,
   && video {
     flex: none;
-    width: 100%;
-    height: auto;
+    width: auto;
+    height: calc((100% - 0.8rem) / 2);
     aspect-ratio: 1920 / 1377;
-    object-fit: cover;
+    object-fit: contain;
     object-position: center;
     display: block;
     border-radius: 4px;
