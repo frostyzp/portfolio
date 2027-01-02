@@ -17,6 +17,7 @@ const MediaScroller = styled.div`
   scroll-padding-right: clamp(1.5rem, 14vw, 14rem);
 
   padding-bottom: 1rem; // for scrollbar
+  align-items: stretch;
   -ms-overflow-style: none; // IE and Edge
   scrollbar-width: none; // Firefox
   &::-webkit-scrollbar {
@@ -116,7 +117,7 @@ const MediaCard = styled.div`
   flex: 0 0 ${(p) => (p.$single ? '100%' : 'min(560px, 72vw)')};
   width: ${(p) => (p.$single ? '100%' : 'min(560px, 72vw)')};
   height: clamp(220px, 34vw, 380px);
-  border-radius: 8px;
+  border-radius: 4px;
   border: 1px solid var(--border-color);
   overflow: hidden;
   background: #f3f3f3;
@@ -130,6 +131,57 @@ const MediaCard = styled.div`
   }
 `;
 
+const StackCard = styled(MediaCard)`
+  flex: 0 0 auto;
+  width: auto;
+  background: transparent;
+  border: none;
+  overflow: visible;
+  display: flex;
+
+  @media (max-width: 900px) {
+    flex: 0 0 auto !important;
+    width: auto !important;
+  }
+`;
+
+const MediaStack = styled.div`
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+  height: 100%;
+  width: max-content;
+
+  && img,
+  && video {
+    flex: none;
+    width: auto;
+    height: calc((100% - 0.8rem) / 2);
+    aspect-ratio: 1920 / 1377;
+    object-fit: contain;
+    object-position: center;
+    display: block;
+    border-radius: 4px;
+    border: 1px solid var(--border-color);
+    box-sizing: border-box;
+  }
+
+  @media (max-width: 900px) {
+    && img,
+    && video {
+      border: none;
+    }
+  }
+`;
+
+function MediaContent({ item, title, index }) {
+  if (item.type === 'video') {
+    return <video src={item.src} autoPlay loop muted playsInline preload="none" />;
+  }
+
+  return <img src={item.src} alt={item.alt || `${title} media ${index + 1}`} loading="lazy" />;
+}
+
 function ResponsiveCaseStudyRow({ to, title, description, media, year, actionText, noLink }) {
   const single = media.length === 1;
   const RowContainer = noLink ? CaseStudyRowStatic : CaseStudyRowContainer;
@@ -137,13 +189,24 @@ function ResponsiveCaseStudyRow({ to, title, description, media, year, actionTex
   const MediaItems = () => (
     <MediaScroller $single={single} $noHover={noLink}>
       {media.map((item, index) => (
-        <MediaCard key={index} $single={single} $noHover={noLink}>
-          {item.type === 'video' ? (
-            <video src={item.src} autoPlay loop muted playsInline preload="none" />
-          ) : (
-            <img src={item.src} alt={item.alt || `${title} media ${index + 1}`} loading="lazy" />
-          )}
-        </MediaCard>
+        item.type === 'stack' ? (
+          <StackCard key={index} $single={single} $noHover={noLink}>
+            <MediaStack>
+              {item.items.map((stackItem, stackIndex) => (
+                <MediaContent
+                  key={stackIndex}
+                  item={stackItem}
+                  title={title}
+                  index={index + stackIndex}
+                />
+              ))}
+            </MediaStack>
+          </StackCard>
+        ) : (
+          <MediaCard key={index} $single={single} $noHover={noLink}>
+            <MediaContent item={item} title={title} index={index} />
+          </MediaCard>
+        )
       ))}
     </MediaScroller>
   );
